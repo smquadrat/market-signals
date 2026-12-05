@@ -666,7 +666,9 @@ legend("lg-spx", [["k-line", C.ink, "SPX close"], ["k-dot", C.crit, "â–¼ cut / â
       for (let i = Math.min(NH, g3.length) - 1; i >= Math.max(0, NH - 4) && zg == null; i--) if (g3[i] != null) zg = g3[i];
       if (zg != null && P.y(zg) > P.m.t && P.y(zg) < P.height - P.m.b) { const yz = P.y(zg);
         S("line", {x1: P.x(0), x2: P.x(NH - 1), y1: yz, y2: yz, stroke: C.over, "stroke-width": 1.2, "stroke-dasharray": "6 4", opacity: 0.85}, P.svg);
-        const zt = S("text", {x: P.x(NH - 1) - 6, y: yz + (Math.abs(yz - P.y(s[NH - 1])) < 14 && zg < s[NH - 1] ? 14 : -5), "font-size": 11, "font-weight": 600, fill: C.over, "text-anchor": "end", class: "halo"}, P.svg);
+        const ys = P.y(s[NH - 1]), close_ = Math.abs(yz - ys) < 16;            // round 68b: label on the left, like "SPX now"
+        const zt = S("text", {x: P.x(0) + 4, y: close_ ? (yz > ys ? yz + 13 : yz - 5) : yz - 5, "font-size": 11, "font-weight": 600, fill: C.over, class: "halo"}, P.svg);
+        if (close_ && yz < ys) zt.setAttribute("y", Math.min(yz - 5, ys - 19));
         zt.textContent = `zero gamma ${f(zg, 0)}`; } }
     S("circle", {cx: P.x(NH - 1), cy: P.y(s[NH - 1]), r: 4.5, fill: C.ink, stroke: C.surf, "stroke-width": 2}, P.svg);
     pending.forEach(fn => fn());
